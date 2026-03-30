@@ -1,0 +1,154 @@
+<div class="breadcrumb-bar py-2">
+  <div class="container">
+    <ol class="breadcrumb mb-0 small">
+      <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+      <li class="breadcrumb-item"><a routerLink="/browse-reports">Reports</a></li>
+      <li class="breadcrumb-item active">Flickering Streetlight</li>
+    </ol>
+  </div>
+</div>
+
+<header class="page-header py-5">
+  <div class="container position-relative z-1">
+    <span class="cat-chip mb-3">Utilities</span>
+    <h1 class="text-white mb-3">Flickering Streetlight on Borj Cédria</h1>
+    
+    <div class="d-flex flex-wrap gap-4 text-white-50 small mb-4">
+      <span>📍 Borj Cédria</span>
+      <span>📅 Reported Mar 24, 2026</span>
+      <span>👤 by Ahmed</span>
+    </div>
+    
+    <div class="d-flex align-items-center gap-2 mb-4">
+      <span class="status-badge status-inprogress fs-6">In Progress</span>
+      <span class="priority-chip priority-medium fs-6">Medium Priority</span>
+    </div>
+
+    <div class="d-flex gap-3 flex-wrap">
+      <button class="btn btn-upvote-main fw-bold px-4 rounded" id="upvoteBtn">👍 Upvote (42)</button>
+      <button class="btn btn-share px-4 rounded">🔗 Share</button>
+    </div>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-3 mb-4 p-4">
+          <h5 class="fw-bold border-bottom pb-3 mb-3">Photos</h5>
+          <div class="row g-2 mb-3">
+            <div class="col-12"><div class="photo-placeholder photo-main rounded d-flex align-items-center justify-content-center">📷</div></div>
+            <div class="col-6"><div class="photo-placeholder rounded d-flex align-items-center justify-content-center" style="aspect-ratio: 4/3;">📷</div></div>
+            <div class="col-6"><div class="photo-placeholder rounded d-flex align-items-center justify-content-center" style="aspect-ratio: 4/3;">📷</div></div>
+          </div>
+        </div>
+        
+        <div class="card border-0 shadow-sm rounded-3 mb-4 p-4">
+          <h5 class="fw-bold border-bottom pb-3 mb-3">Description</h5>
+          <p class="text-secondary lh-lg mb-0">The streetlight outside the community center has been flickering for three days straight. It completely turns off for minutes at a time, making the crosswalk dangerous at night.</p>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-3 mb-4 p-4">
+          <h5 class="fw-bold border-bottom pb-3 mb-4">Comments (4)</h5>
+          
+          <div class="d-flex flex-column gap-4 mb-4">
+            
+            <div class="d-flex gap-3 p-3 rounded comment-pinned">
+              <div class="avatar-sm rounded-circle d-flex align-items-center justify-content-center fw-bold" style="background: rgba(46,196,182,.15); color: var(--success);">AD</div>
+              <div class="flex-grow-1">
+                <div class="d-flex flex-wrap align-items-baseline gap-2 mb-1">
+                  <span class="fw-bold fs-6">Admin - Borj Cédria Dept</span>
+                  <span class="badge bg-navy text-white fw-medium" style="font-size: 0.65rem;">Official</span>
+                  <span class="text-amber fw-bold ms-auto" style="font-size: 0.75rem;">📌 Pinned</span>
+                </div>
+                <div class="text-muted small mb-2">Mar 25, 2026</div>
+                <p class="text-secondary mb-0 small">Thank you for reporting this. A team has been dispatched to assess the electrical fault. We expect this to be resolved within 48 hours.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <div class="avatar-sm rounded-circle d-flex align-items-center justify-content-center text-navy fw-bold" style="background: #e8e3d9;">MK</div>
+              <div>
+                <div class="d-flex align-items-baseline gap-2 mb-1">
+                  <span class="fw-bold fs-6">Mark K.</span>
+                  <span class="text-muted small">Mar 24, 2026</span>
+                </div>
+                <p class="text-secondary mb-0 small">I almost tripped here last night! Glad someone finally reported it. Hopefully, they fix it soon.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <div class="avatar-sm rounded-circle d-flex align-items-center justify-content-center text-navy fw-bold" style="background: #e8e3d9;">SL</div>
+              <div>
+                <div class="d-flex align-items-baseline gap-2 mb-1">
+                  <span class="fw-bold fs-6">Sarah L.</span>
+                  <span class="text-muted small">Mar 26, 2026</span>
+                </div>
+                <p class="text-secondary mb-0 small">It's completely pitch black there now. Please hurry, it's very unsafe for pedestrians crossing to the parking lot.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <div class="avatar-sm rounded-circle d-flex align-items-center justify-content-center text-navy fw-bold" style="background: #e8e3d9;">DW</div>
+              <div>
+                <div class="d-flex align-items-baseline gap-2 mb-1">
+                  <span class="fw-bold fs-6">David W.</span>
+                  <span class="text-muted small">Mar 26, 2026</span>
+                </div>
+                <p class="text-secondary mb-0 small">Voted! I drive through here every evening and noticed it too.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="d-flex gap-3 mt-2 pt-4 border-top">
+            <div class="avatar-sm rounded-circle d-flex align-items-center justify-content-center text-navy fw-bold" style="background: var(--amber);">JD</div>
+            <div class="flex-grow-1">
+              <textarea class="form-control mb-2 bg-light border-0" rows="3" placeholder="Add a comment or update..."></textarea>
+              <div class="text-end">
+                <button class="btn btn-navy fw-bold px-4 rounded">Post Comment</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-3 mb-4 p-4">
+          <h5 class="fw-bold border-bottom pb-3 mb-3">Details</h5>
+          <ul class="list-unstyled mb-0 small text-secondary d-flex flex-column gap-3">
+            <li class="d-flex justify-content-between"><strong>Report ID</strong> <span>#REP-8821</span></li>
+            <li class="d-flex justify-content-between"><strong>Municipality</strong> <span>Borj Cédria Dept</span></li>
+            <li class="d-flex justify-content-between"><strong>Assigned To</strong> <span>Utility Team B</span></li>
+            <li class="d-flex justify-content-between"><strong>Est. Resolution</strong> <span>Mar 28, 2026</span></li>
+          </ul>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-3 p-4">
+          <h5 class="fw-bold border-bottom pb-3 mb-4">Progress Timeline</h5>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-node active"></div>
+              <h6 class="mb-1 fw-bold fs-6">In Progress</h6>
+              <p class="text-muted small mb-0">Technician dispatched to investigate the electrical fault.</p>
+              <div class="text-black-50 small mt-1">Mar 25, 2026 · 09:15 AM</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <h6 class="mb-1 fw-bold fs-6">Reviewed</h6>
+              <p class="text-muted small mb-0">Municipality acknowledged the report and assigned it.</p>
+              <div class="text-black-50 small mt-1">Mar 24, 2026 · 02:30 PM</div>
+            </div>
+            <div class="timeline-item pb-0 border-0">
+              <div class="timeline-node"></div>
+              <h6 class="mb-1 fw-bold fs-6">Submitted</h6>
+              <p class="text-muted small mb-0">Report created by Ahmed</p>
+              <div class="text-black-50 small mt-1">Mar 24, 2026 · 10:10 AM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

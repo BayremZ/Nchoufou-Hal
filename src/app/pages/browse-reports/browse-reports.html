@@ -1,0 +1,123 @@
+<header class="page-header bg-slate py-5">
+  <div class="container position-relative z-1">
+    <div class="section-label text-uppercase mb-2">Civic Dashboard</div>
+    <h1 class="text-white mb-2">Browse Reports</h1>
+    <p class="text-white-50 mb-0">Discover and track civic issues across all supported municipalities.</p>
+  </div>
+</header>
+
+<section class="filter-bar py-3">
+  <div class="container">
+    <form class="row g-2 align-items-center">
+      <div class="col-md-4">
+        <input type="text" class="form-control filter-control py-2" placeholder="Search keywords (e.g. pothole)...">
+      </div>
+      <div class="col-md-3">
+        <select class="form-select filter-control py-2">
+          <option value="">All Categories</option>
+          <option value="roads">Roads & Streets</option>
+          <option value="utilities">Utilities</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select filter-control py-2">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="inprogress">In Progress</option>
+          <option value="resolved">Resolved</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-dark w-100 py-2 fw-bold font-syne">Filter</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div class="text-muted small">Showing 1-12 of 342 reports</div>
+      <div class="sort-tabs d-flex gap-2">
+        <button class="btn active">Recent</button>
+        <button class="btn">Most Upvoted</button>
+        <button class="btn">Closest to Me</button>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="report-card p-4 status-pending">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h5 class="mb-0">Large pothole on Main St</h5>
+            <span class="status-badge status-pending">Pending</span>
+          </div>
+          <div class="mb-2">
+            <span class="cat-chip">Roads</span>
+          </div>
+          <div class="card-meta d-flex gap-3 mb-2 small text-muted">
+            <span>📍 Downtown</span>
+            <span>📅 2 hrs ago</span>
+          </div>
+          <p class="report-desc mb-4">A severe pothole has formed near the intersection of Main and 4th. Several cars have hit it...</p>
+          <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+            <div class="small text-muted fw-bold">👍 24 Upvotes</div>
+            <a routerLink="/report-details" class="text-decoration-none fw-bold text-navy border-bottom border-amber">View Details</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 col-lg-4">
+        <div class="report-card p-4 status-inprogress">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h5 class="mb-0">Flickering Streetlight</h5>
+            <span class="status-badge status-inprogress">In Progress</span>
+          </div>
+          <div class="mb-2">
+            <span class="cat-chip">Utilities</span>
+          </div>
+          <div class="card-meta d-flex gap-3 mb-2 small text-muted">
+            <span>📍 Westside</span>
+            <span>📅 1 day ago</span>
+          </div>
+          <p class="report-desc mb-4">The streetlight outside the community center has been flickering for three days straight...</p>
+          <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+            <div class="small text-muted fw-bold">👍 42 Upvotes</div>
+            <a routerLink="/report-details" class="text-decoration-none fw-bold text-navy border-bottom border-amber">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="report-card p-4 status-resolved">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h5 class="mb-0">( title )</h5>
+            <span class="status-badge status-resolved">Resolved</span>
+          </div>
+          <div class="mb-2">
+            <span class="cat-chip">( categorie )</span>
+          </div>
+          <div class="card-meta d-flex gap-3 mb-2 small text-muted">
+            <span>( address )</span>
+            <span>( created_at )</span>
+          </div>
+          <p class="report-desc mb-4">( description )</p>
+          <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+            <div class="small text-muted fw-bold">( upvotes )</div>
+            <a routerLink="/report-details" class="text-decoration-none fw-bold text-navy border-bottom border-amber">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mt-5">
+      <ul class="pagination justify-content-center">
+        <li class="page-item disabled"><a class="page-link text-muted border-0 bg-transparent">← Prev</a></li>
+        <li class="page-item active"><a class="page-link bg-navy border-navy text-white rounded me-1">1</a></li>
+        <li class="page-item"><a class="page-link text-navy border-0 bg-transparent">2</a></li>
+        <li class="page-item"><a class="page-link text-navy border-0 bg-transparent">3</a></li>
+        <li class="page-item"><a class="page-link text-navy border-0 bg-transparent">Next →</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>

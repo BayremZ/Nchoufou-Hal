@@ -1,0 +1,105 @@
+.breadcrumb-bar {
+  background: var(--slate);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.breadcrumb-item a {
+  color: var(--amber);
+  text-decoration: none;
+}
+
+.breadcrumb-item.active {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-upvote-main {
+  background: var(--amber);
+  font-family: "Syne", sans-serif;
+  transition: 0.2s;
+}
+
+.btn-upvote-main.voted {
+  background: rgba(46, 196, 182, 0.2);
+  color: var(--success) !important;
+  cursor: default;
+}
+
+.btn-share {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: 0.2s;
+}
+
+.btn-share:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.photo-placeholder {
+  background: linear-gradient(135deg, #e8e3d9, #d5cfc4);
+  font-size: 1.8rem;
+  color: #b0a898;
+}
+
+.photo-main {
+  aspect-ratio: 16/7;
+  font-size: 3rem;
+}
+
+.timeline-node {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+  border: 3px solid #fff;
+  z-index: 2;
+  position: relative;
+}
+
+.timeline-node.active {
+  background: var(--success);
+}
+
+.timeline-item {
+  padding-left: 2rem;
+  position: relative;
+  padding-bottom: 1.5rem;
+  border-left: 2px solid #e8e3d9;
+  margin-left: 7px;
+}
+
+.timeline-item:last-child {
+  border-left-color: transparent;
+}
+
+.timeline-item .timeline-node {
+  position: absolute;
+  left: -8px;
+  top: 0;
+}
+
+/* Comments Specific */
+.avatar-sm {
+  width: 40px;
+  height: 40px;
+  font-family: "Syne", sans-serif;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.btn-navy {
+  background-color: var(--navy);
+  color: #fff;
+  transition: background 0.2s;
+}
+
+.btn-navy:hover {
+  background-color: var(--slate);
+  color: #fff;
+}
+
+.comment-pinned {
+  background-color: rgba(245, 166, 35, 0.05);
+  border-left: 3px solid var(--amber);
+}

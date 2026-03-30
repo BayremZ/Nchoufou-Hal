@@ -1,0 +1,86 @@
+.hero-eyebrow { 
+    letter-spacing: 3px; 
+    color: var(--amber); 
+}
+
+.hero-title { 
+    font-size: clamp(2.4rem, 5vw, 3.8rem); 
+    font-weight: 800; line-height: 1.1; 
+    letter-spacing: -1px; 
+}
+
+.hero-title em { 
+    font-style: normal; 
+    color: var(--amber); 
+}
+
+.btn-ghost-hero { 
+    border: 1.5px solid rgba(255,255,255,.35); 
+    color: #fff; font-family: 'Syne', sans-serif; 
+    font-weight: 600; transition: 0.2s; 
+}
+
+.btn-ghost-hero:hover { 
+    border-color: var(--amber); 
+    color: var(--amber); 
+}
+
+.hero-stat-card { 
+    background: rgba(255,255,255,.06); 
+    border: 1px solid rgba(255,255,255,.1); 
+    backdrop-filter: blur(4px); 
+    transition: border-color .2s; 
+}
+
+.hero-stat-card:hover { 
+    border-color: rgba(245,166,35,.4); 
+}
+
+.stat-number { 
+    font-family: 'Syne', sans-serif; 
+    font-size: 2.4rem; 
+    font-weight: 800; 
+    line-height: 1; 
+}
+
+.step-number { 
+    font-family: 'Syne', sans-serif; 
+    font-size: 3rem; font-weight: 800; 
+    color: rgba(13,27,42,.05); 
+    line-height: 1; position: absolute; 
+    top: 10px; right: 20px; 
+    z-index: 0; 
+}
+
+.step-card { 
+    background: #fff; 
+    border: 1px solid #e0dbd0; 
+    transition: transform 0.2s, 
+    box-shadow 0.2s; 
+    z-index: 1; 
+    position: relative; 
+}
+
+.step-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 30px rgba(13,27,42,.08); 
+    border-color: var(--amber); 
+}
+
+.cta-band { 
+    background: var(--amber); 
+    color: var(--navy); 
+}
+
+.btn-dark-cta { 
+    background: var(--navy); 
+    color: #fff; 
+    font-family: 'Syne', sans-serif; 
+    font-weight: 700; 
+    transition: background 0.2s; 
+}
+
+.btn-dark-cta:hover { 
+    background: var(--slate); 
+    color: #fff; 
+}
