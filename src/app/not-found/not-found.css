@@ -1,0 +1,13 @@
+.bg-navy {
+  background: var(--navy);
+}
+
+.bg-slate{
+  background-color: var(--slate);
+  
+  color: var(--off-white);
+}
+
+.text-muted{
+  color: var(--muted) !important;
+}

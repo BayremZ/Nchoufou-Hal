@@ -1,149 +1,20 @@
-/* css/main.css */
 :root {
-  --navy:      #0d1b2a;
-  --slate:     #1b2d41;
-  --amber:     #f5a623;
-  --amber-lt:  #ffc95e;
-  --off-white: #f4f1eb;
-  --muted:     #8d99ae;
-  --success:   #2ec4b6;
-  --danger:    #e63946;
-  --warning:   #f4a261;
-  --card-bg:   #ffffff;
+  --navy:     #0d1b2a;
+  --slate:    #1b2d41;
+  --amber:    #f5a623;
+  --amber-lt: #ffc95e;
+  --off-white:#f4f1eb;
+  --muted:    #8d99ae;
+  --success:  #2ec4b6;
+  --danger:   #e63946;
+  --warning:  #f4a261;
+  --card-bg:  #ffffff;
 }
+
+* { box-sizing: border-box; }
 
 body {
   font-family: 'DM Sans', sans-serif;
-  background-color: var(--off-white);
+  background: var(--off-white);
   color: var(--navy);
-  overflow-x: hidden;
 }
-
-h1, h2, h3, h4, h5, h6, .navbar-brand {
-  font-family: 'Syne', sans-serif;
-}
-
-/* ── NAVBAR ── */
-.navbar {
-  background-color: var(--navy) !important;
-  border-bottom: 2px solid var(--amber);
-}
-.navbar-brand {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--amber) !important;
-  letter-spacing: -0.5px;
-}
-.navbar-brand span { color: #fff; }
-.nav-link {
-  color: rgba(255, 255, 255, 0.75) !important;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-.nav-link:hover, .nav-link.active { color: var(--amber) !important; }
-
-/* ── BUTTONS ── */
-.btn-amber {
-  background-color: var(--amber);
-  color: var(--navy) !important;
-  font-weight: 700;
-  border: none;
-  transition: background 0.2s;
-}
-.btn-amber:hover { background-color: var(--amber-lt); }
-
-/* ── SHARED PAGE HEADERS ── */
-.page-header {
-  background-color: var(--navy);
-  position: relative;
-  overflow: hidden;
-}
-.page-header.bg-slate { background-color: var(--slate); }
-.page-header::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: repeating-linear-gradient(45deg, rgba(245,166,35,.04) 0px, rgba(245,166,35,.04) 1px, transparent 1px, transparent 40px);
-}
-.section-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 3px;
-  color: var(--amber);
-}
-
-/* ── BADGES & CHIPS ── */
-.status-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  border-radius: 3px;
-  padding: 0.3em 0.8em;
-  white-space: nowrap;
-}
-.status-pending { background-color: #fff3e0; color: var(--warning); }
-.status-inprogress { background-color: #eef0ff; color: #4361ee; }
-.status-resolved { background-color: #e0f9f7; color: var(--success); }
-.status-draft { background-color: #f0ece4; color: var(--muted); }
-
-.priority-chip {
-  font-size: 0.72rem;
-  font-weight: 700;
-  border-radius: 3px;
-  padding: 0.3em 0.75em;
-  white-space: nowrap;
-}
-.priority-high { background-color: rgba(230,57,70,.2); color: var(--danger); }
-.priority-medium { background-color: rgba(244,162,97,.2); color: var(--warning); }
-.priority-low { background-color: rgba(46,196,182,.2); color: var(--success); }
-
-.cat-chip {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  border-radius: 3px;
-  padding: 0.25em 0.8em;
-  background-color: rgba(245,166,35,.15);
-  color: var(--amber);
-  text-transform: uppercase;
-}
-
-/* ── SHARED REPORT CARD ── */
-.report-card {
-  background-color: var(--card-bg);
-  border: 1px solid #e8e3d9;
-  border-radius: 10px;
-  height: 100%;
-  position: relative;
-  overflow: hidden;
-  transition: box-shadow 0.2s, transform 0.2s;
-}
-.report-card:hover {
-  box-shadow: 0 8px 28px rgba(13,27,42,.09);
-  transform: translateY(-2px);
-}
-.report-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 3px;
-}
-.report-card.status-pending::before { background-color: var(--warning); }
-.report-card.status-inprogress::before { background-color: #4361ee; }
-.report-card.status-resolved::before { background-color: var(--success); }
-.report-card.status-draft::before { background-color: var(--muted); }
-
-.report-desc {
-  font-size: 0.85rem;
-  color: #4a5568;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ── FOOTER ── */
-footer {
-  background-color: var(--navy);
-  color: rgba(255,255,255,.5);
-  font-size: 0.9rem;
-}
-
-footer a { color: var(--amber); text-decoration: none; }
-footer a:hover { text-decoration: underline; }

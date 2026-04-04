@@ -1,0 +1,487 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container content">
+    <p class="section-label">My Account</p>
+    <h1>My Reports</h1>
+    <div class="user-inline">
+      <img class="user-avatar" src="../img/ahmed.jpg" alt="Profile">
+      <div>
+        <div class="user-name">Ahmad Ben Ali&ThickSpace;<a class="settings-link" href="account-settings.html">⚙️</a></div>
+        <div class="user-meta">Member since Jan 2025 · Tunis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="container">
+    <div class="row g-2 align-items-center">
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="🔍  Search my reports…" id="searchInput">
+      </div>
+      <div class="col-6 col-md-2">
+        <select class="form-select" id="catFilter">
+          <option value="" selected>All Categories</option>
+          <option>Road</option>
+          <option>Electricity</option>
+          <option>Water</option>
+          <option>Sanitation</option>
+          <option>Parks</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <select class="form-select" id="sortFilter">
+          <option value="newest" selected>Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="priority">Highest Priority</option>
+          <option value="upvotes">Most Upvoted</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <button class="btn-filter px-3">Filter</button>
+      </div>
+      <div class="col-auto ms-auto">
+        <div class="view-toggle">
+          <div class="view-btn active" id="gridViewBtn" title="Grid view" onclick="setView('grid')">⊞</div>
+          <div class="view-btn" id="listViewBtn" title="List view" onclick="setView('list')">☰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<section class="main-layout">
+  <div class="container">
+
+    <!-- Status tabs -->
+    <div class="status-tabs" id="statusTabs">
+      <div class="status-tab active" data-filter="all">All <span class="tab-count">7</span></div>
+      <div class="status-tab" data-filter="pending">Pending <span class="tab-count">3</span></div>
+      <div class="status-tab" data-filter="inprogress">In Progress <span class="tab-count">1</span></div>
+      <div class="status-tab" data-filter="resolved">Resolved <span class="tab-count">2</span></div>
+      <div class="status-tab" data-filter="draft">Drafts <span class="tab-count">1</span></div>
+    </div>
+
+    <!-- ── GRID VIEW ── -->
+    <div id="gridView">
+      <div class="row g-4" id="gridCards">
+
+        <!-- Card 1 — Pending, High -->
+        <div class="col-md-6 col-lg-4 report-item" data-status="pending" data-cat="Road">
+          <div class="report-card card-pending">
+            <div class="card-top">
+              <h5>Large Pothole Near School</h5>
+              <span class="status-badge sb-pending">Pending</span>
+            </div>
+            <span class="cat-chip">🛣️ Road</span>
+            <div class="card-meta">
+              <span>📍 Main Street</span>
+              <span>🕐 18 Feb 2026</span>
+              <span style="font-family:monospace;font-size:.72rem;color:#b0a898">#RPT-2026-041</span>
+            </div>
+            <p class="report-desc">A dangerous pothole causing traffic issues and safety risks for students walking home.</p>
+            <div class="card-progress">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:25%;background:var(--warning)"></div>
+              </div>
+              <div class="progress-labels">
+                <span>Submitted</span><span style="color:var(--warning)">Awaiting review</span>
+              </div>
+            </div>
+            <div class="card-footer-row">
+              <div class="d-flex align-items-center gap-2">
+                <span class="priority-chip ph">High</span>
+                <div class="card-stats"><span>👍 9</span><span>💬 5</span></div>
+              </div>
+              <div class="card-actions">
+                <div class="btn-icon" title="Edit" onclick="showToast('Opening editor…')">✏️</div>
+                <div class="btn-icon del" title="Delete" data-bs-toggle="modal" data-bs-target="#deleteModal">🗑️</div>
+                <a href="report-details.html" class="btn-view">View →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 — In Progress, Medium -->
+        <div class="col-md-6 col-lg-4 report-item" data-status="inprogress" data-cat="Electricity">
+          <div class="report-card card-inprogress">
+            <div class="card-top">
+              <h5>Broken Street Light on Elm Ave</h5>
+              <span class="status-badge sb-inprogress">In Progress</span>
+            </div>
+            <span class="cat-chip">⚡ Electricity</span>
+            <div class="card-meta">
+              <span>📍 Elm Avenue</span>
+              <span>🕐 5 Feb 2026</span>
+              <span style="font-family:monospace;font-size:.72rem;color:#b0a898">#RPT-2026-029</span>
+            </div>
+            <p class="report-desc">Street light off for 3 weeks, making the area unsafe for pedestrians at night.</p>
+            <div class="card-progress">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:60%;background:#4361ee"></div>
+              </div>
+              <div class="progress-labels">
+                <span>Assigned</span><span style="color:#4361ee">Team dispatched</span>
+              </div>
+            </div>
+            <div class="card-footer-row">
+              <div class="d-flex align-items-center gap-2">
+                <span class="priority-chip pm">Medium</span>
+                <div class="card-stats"><span>👍 4</span><span>💬 3</span></div>
+              </div>
+              <div class="card-actions">
+                <div class="btn-icon" title="Edit" onclick="showToast('Cannot edit — report is In Progress.')">✏️</div>
+                <div class="btn-icon del" title="Delete" data-bs-toggle="modal" data-bs-target="#deleteModal">🗑️</div>
+                <a href="report-details.html" class="btn-view">View →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 — Resolved -->
+        <div class="col-md-6 col-lg-4 report-item" data-status="resolved" data-cat="Water">
+          <div class="report-card card-resolved">
+            <div class="card-top">
+              <h5>Water Pipe Leak – Kasbah St.</h5>
+              <span class="status-badge sb-resolved">Resolved ✓</span>
+            </div>
+            <span class="cat-chip">💧 Water</span>
+            <div class="card-meta">
+              <span>📍 Kasbah Street</span>
+              <span>🕐 10 Jan 2026</span>
+              <span style="font-family:monospace;font-size:.72rem;color:#b0a898">#RPT-2026-008</span>
+            </div>
+            <p class="report-desc">Burst pipe flooding the pavement. Fixed within 5 days of reporting.</p>
+            <div class="card-progress">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:100%;background:var(--success)"></div>
+              </div>
+              <div class="progress-labels">
+                <span>Resolved</span>
+                <span style="color:var(--success)">5 days to fix 🎉</span>
+              </div>
+            </div>
+            <div class="card-footer-row">
+              <div class="d-flex align-items-center gap-2">
+                <span class="priority-chip pl">Low</span>
+                <div class="card-stats"><span>👍 5</span><span>💬 3</span></div>
+              </div>
+              <div class="card-actions">
+                <div class="btn-icon" title="Can't edit resolved report" style="opacity:.4;cursor:default">✏️</div>
+                <div class="btn-icon del" title="Delete" data-bs-toggle="modal" data-bs-target="#deleteModal">🗑️</div>
+                <a href="report-details.html" class="btn-view">View →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 — Pending, High -->
+        <div class="col-md-6 col-lg-4 report-item" data-status="pending" data-cat="Sanitation">
+          <div class="report-card card-pending">
+            <div class="card-top">
+              <h5>Garbage Overflow Near Market</h5>
+              <span class="status-badge sb-pending">Pending</span>
+            </div>
+            <span class="cat-chip">🗑️ Sanitation</span>
+            <div class="card-meta">
+              <span>📍 Market Road</span>
+              <span>🕐 14 Feb 2026</span>
+              <span style="font-family:monospace;font-size:.72rem;color:#b0a898">#RPT-2026-037</span>
+            </div>
+            <p class="report-desc">Overflowing trash bins causing odor and attracting pests near the market entrance.</p>
+            <div class="card-progress">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:25%;background:var(--warning)"></div>
+              </div>
+              <div class="progress-labels">
+                <span>Submitted</span><span style="color:var(--warning)">Awaiting review</span>
+              </div>
+            </div>
+            <div class="card-footer-row">
+              <div class="d-flex align-items-center gap-2">
+                <span class="priority-chip ph">High</span>
+                <div class="card-stats"><span>👍 14</span><span>💬 6</span></div>
+              </div>
+              <div class="card-actions">
+                <div class="btn-icon" title="Edit" onclick="showToast('Opening editor…')">✏️</div>
+                <div class="btn-icon del" title="Delete" data-bs-toggle="modal" data-bs-target="#deleteModal">🗑️</div>
+                <a href="report-details.html" class="btn-view">View →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 — Resolved -->
+        <div class="col-md-6 col-lg-4 report-item" data-status="resolved" data-cat="Road">
+          <div class="report-card card-resolved">
+            <div class="card-top">
+              <h5>Cracked Pavement – Bab Bhar</h5>
+              <span class="status-badge sb-resolved">Resolved ✓</span>
+            </div>
+            <span class="cat-chip">🛣️ Road</span>
+            <div class="card-meta">
+              <span>📍 Bab Bhar Square</span>
+              <span>🕐 3 Jan 2026</span>
+              <span style="font-family:monospace;font-size:.72rem;color:#b0a898">#RPT-2026-003</span>
+            </div>
+            <p class="report-desc">Severely cracked pavement fixed after community upvoting pushed it to the top.</p>
+            <div class="card-progress">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:100%;background:var(--success)"></div>
+              </div>
+              <div class="progress-labels">
+                <span>Resolved</span>
+                <span style="color:var(--success)">12 days to fix</span>
+              </div>
+            </div>
+            <div class="card-footer-row">
+              <div class="d-flex align-items-center gap-2">
+                <span class="priority-chip pm">Medium</span>
+                <div class="card-stats"><span>👍 11</span><span>💬 7</span></div>
+              </div>
+              <div class="card-actions">
+                <div class="btn-icon" style="opacity:.4;cursor:default">✏️</div>
+                <div class="btn-icon del" data-bs-toggle="modal" data-bs-target="#deleteModal">🗑️</div>
+                <a href="report-details.html" class="btn-view">View →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 — Pending -->
+        <div class="col-md-6 col-lg-4 report-item" data-status="pending" data-cat="Parks">
+          <div class="report-card card-pending">
+            <div class="card-top">
+              <h5>Broken Bench in Belvedere Park</h5>
+              <span class="status-badge sb-pending">Pending</span>
+            </div>
+            <span class="cat-chip">🌳 Parks</span>
+            <div class="card-meta">
+              <span>📍 Belvedere Park</span>
+              <span>🕐 19 Feb 2026</span>
+              <span style="font-family:monospace;font-size:.72rem;color:#b0a898">#RPT-2026-044</span>
+            </div>
+            <p class="report-desc">A park bench with sharp broken wood poses a safety hazard to children and elderly visitors.</p>
+            <div class="card-progress">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:25%;background:var(--warning)"></div>
+              </div>
+              <div class="progress-labels">
+                <span>Submitted</span><span style="color:var(--warning)">Awaiting review</span>
+              </div>
+            </div>
+            <div class="card-footer-row">
+              <div class="d-flex align-items-center gap-2">
+                <span class="priority-chip pm">Medium</span>
+                <div class="card-stats"><span>👍 2</span><span>💬 0</span></div>
+              </div>
+              <div class="card-actions">
+                <div class="btn-icon" title="Edit" onclick="showToast('Opening editor…')">✏️</div>
+                <div class="btn-icon del" data-bs-toggle="modal" data-bs-target="#deleteModal">🗑️</div>
+                <a href="report-details.html" class="btn-view">View →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 — Draft -->
+        <div class="col-md-6 col-lg-4 report-item" data-status="draft" data-cat="Other">
+          <div class="report-card card-draft" style="opacity:.75">
+            <div class="card-top">
+              <h5>Illegal Billboard on Ring Road</h5>
+              <span class="status-badge sb-draft">Draft</span>
+            </div>
+            <span class="cat-chip">📌 Other</span>
+            <div class="card-meta">
+              <span>📍 Ring Road</span>
+              <span>🕐 Saved 20 Feb 2026</span>
+            </div>
+            <p class="report-desc">Unsaved draft — description incomplete. Continue writing before submitting.</p>
+            <div class="card-progress">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:45%;background:var(--muted)"></div>
+              </div>
+              <div class="progress-labels">
+                <span>Draft</span><span style="color:var(--muted)">45% complete</span>
+              </div>
+            </div>
+            <div class="card-footer-row">
+              <div class="d-flex align-items-center gap-2">
+                <span class="priority-chip" style="background:#f0ece4;color:var(--muted)">—</span>
+              </div>
+              <div class="card-actions">
+                <div class="btn-icon" title="Continue editing" onclick="showToast('Opening draft…')">✏️</div>
+                <div class="btn-icon del" data-bs-toggle="modal" data-bs-target="#deleteModal">🗑️</div>
+                <a href="submit-report.html" class="btn-view">Continue →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row -->
+    </div><!-- /gridView -->
+
+    <!-- ── LIST VIEW (hidden by default) ── -->
+    <div id="listView" style="display:none">
+
+      <!-- Each .report-list-item = one *ngFor item in Angular -->
+
+      <div class="report-list-item list-pending report-item" data-status="pending" data-cat="Road">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;flex-shrink:0">🛣️</div>
+        <div class="list-main">
+          <div class="list-title">Large Pothole Near School</div>
+          <div class="list-meta">
+            <span>📍 Main Street</span>
+            <span>18 Feb 2026</span>
+            <span style="font-family:monospace">#RPT-2026-041</span>
+          </div>
+        </div>
+        <div class="list-right">
+          <div class="card-stats d-none d-md-flex"><span>👍 9</span><span>💬 5</span></div>
+          <span class="priority-chip ph">High</span>
+          <span class="status-badge sb-pending">Pending</span>
+          <a href="report-details.html" class="btn-view">View →</a>
+        </div>
+      </div>
+
+      <div class="report-list-item list-inprogress report-item" data-status="inprogress" data-cat="Electricity">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;flex-shrink:0">⚡</div>
+        <div class="list-main">
+          <div class="list-title">Broken Street Light on Elm Ave</div>
+          <div class="list-meta">
+            <span>📍 Elm Avenue</span>
+            <span>5 Feb 2026</span>
+            <span style="font-family:monospace">#RPT-2026-029</span>
+          </div>
+        </div>
+        <div class="list-right">
+          <div class="card-stats d-none d-md-flex"><span>👍 4</span><span>💬 3</span></div>
+          <span class="priority-chip pm">Medium</span>
+          <span class="status-badge sb-inprogress">In Progress</span>
+          <a href="report-details.html" class="btn-view">View →</a>
+        </div>
+      </div>
+
+      <div class="report-list-item list-resolved report-item" data-status="resolved" data-cat="Water">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;flex-shrink:0">💧</div>
+        <div class="list-main">
+          <div class="list-title">Water Pipe Leak – Kasbah St.</div>
+          <div class="list-meta">
+            <span>📍 Kasbah Street</span>
+            <span>10 Jan 2026</span>
+            <span style="font-family:monospace">#RPT-2026-008</span>
+          </div>
+        </div>
+        <div class="list-right">
+          <div class="card-stats d-none d-md-flex"><span>👍 5</span><span>💬 3</span></div>
+          <span class="priority-chip pl">Low</span>
+          <span class="status-badge sb-resolved">Resolved ✓</span>
+          <a href="report-details.html" class="btn-view">View →</a>
+        </div>
+      </div>
+
+      <div class="report-list-item list-pending report-item" data-status="pending" data-cat="Sanitation">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;flex-shrink:0">🗑️</div>
+        <div class="list-main">
+          <div class="list-title">Garbage Overflow Near Market</div>
+          <div class="list-meta">
+            <span>📍 Market Road</span>
+            <span>14 Feb 2026</span>
+            <span style="font-family:monospace">#RPT-2026-037</span>
+          </div>
+        </div>
+        <div class="list-right">
+          <div class="card-stats d-none d-md-flex"><span>👍 14</span><span>💬 6</span></div>
+          <span class="priority-chip ph">High</span>
+          <span class="status-badge sb-pending">Pending</span>
+          <a href="report-details.html" class="btn-view">View →</a>
+        </div>
+      </div>
+
+      <div class="report-list-item list-resolved report-item" data-status="resolved" data-cat="Road">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;flex-shrink:0">🛣️</div>
+        <div class="list-main">
+          <div class="list-title">Cracked Pavement – Bab Bhar</div>
+          <div class="list-meta">
+            <span>📍 Bab Bhar Square</span>
+            <span>3 Jan 2026</span>
+            <span style="font-family:monospace">#RPT-2026-003</span>
+          </div>
+        </div>
+        <div class="list-right">
+          <div class="card-stats d-none d-md-flex"><span>👍 11</span><span>💬 7</span></div>
+          <span class="priority-chip pm">Medium</span>
+          <span class="status-badge sb-resolved">Resolved ✓</span>
+          <a href="report-details.html" class="btn-view">View →</a>
+        </div>
+      </div>
+
+      <div class="report-list-item list-pending report-item" data-status="pending" data-cat="Parks">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;flex-shrink:0">🌳</div>
+        <div class="list-main">
+          <div class="list-title">Broken Bench in Belvedere Park</div>
+          <div class="list-meta">
+            <span>📍 Belvedere Park</span>
+            <span>19 Feb 2026</span>
+            <span style="font-family:monospace">#RPT-2026-044</span>
+          </div>
+        </div>
+        <div class="list-right">
+          <div class="card-stats d-none d-md-flex"><span>👍 2</span><span>💬 0</span></div>
+          <span class="priority-chip pm">Medium</span>
+          <span class="status-badge sb-pending">Pending</span>
+          <a href="report-details.html" class="btn-view">View →</a>
+        </div>
+      </div>
+
+      <div class="report-list-item list-draft report-item" data-status="draft" data-cat="Other" style="opacity:.75">
+        <div class="user-avatar" style="width:36px;height:36px;font-size:.8rem;flex-shrink:0;background:var(--muted)">📌</div>
+        <div class="list-main">
+          <div class="list-title">Illegal Billboard on Ring Road</div>
+          <div class="list-meta">
+            <span>📍 Ring Road</span>
+            <span>Saved 20 Feb 2026</span>
+          </div>
+        </div>
+        <div class="list-right">
+          <span class="status-badge sb-draft">Draft</span>
+          <a href="submit-report.html" class="btn-view">Continue →</a>
+        </div>
+      </div>
+
+    </div><!-- /listView -->
+
+  </div><!-- /container -->
+</section>
+
+<!-- DELETE MODAL -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">🗑️ Delete Report</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete <strong>Large Pothole Near School</strong>? This action cannot be undone. The report will be removed from the public database.
+      </div>
+      <div class="modal-footer gap-2">
+        <button class="btn-modal-cancel" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-confirm-del" data-bs-dismiss="modal" onclick="showToast('Report deleted.')">Delete Report</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast align-items-center text-white border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg" style="font-family:'DM Sans',sans-serif;font-size:.88rem"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>

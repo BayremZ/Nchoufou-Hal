@@ -1,0 +1,253 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container position-relative">
+    <p class="section-label">Public Database</p>
+    <h1>Browse Reports</h1>
+    <p>View, support, and track civic issues in your city.</p>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="container">
+    <div class="row g-2 align-items-center">
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="🔍  Search by keyword or location…">
+      </div>
+      <div class="col-6 col-md-2">
+        <select class="form-select">
+          <option selected>All Categories</option>
+          <option>Road</option>
+          <option>Electricity</option>
+          <option>Water</option>
+          <option>Sanitation</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <select class="form-select">
+          <option selected>All Status</option>
+          <option>Pending</option>
+          <option>In Progress</option>
+          <option>Resolved</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <select class="form-select">
+          <option selected>Sort: Priority</option>
+          <option>Sort: Newest</option>
+          <option>Sort: Most Voted</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <button class="btn btn-filter w-100">Filter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="py-4">
+  <div class="container">
+
+    <!-- Results meta row -->
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <p class="results-meta mb-0">Showing <strong>8</strong> reports · Sorted by priority</p>
+      <div class="sort-tabs d-flex gap-2">
+        <button class="btn active">Priority</button>
+        <button class="btn">Newest</button>
+        <button class="btn">Most Voted</button>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="report-card status-pending d-flex flex-column">
+          <div class="report-card-head">
+            <h5>Large Pothole Near School</h5>
+            <span class="status-badge status-pending">Pending</span>
+          </div>
+          <span class="cat-chip">🛣️ Road</span>
+          <div class="report-meta">
+            <span>📍 Main Street</span>
+            <span>🕐 2 days ago</span>
+          </div>
+          <p class="report-desc">A dangerous pothole causing traffic issues and safety risks for students walking home.</p>
+          <div class="report-footer">
+            <div class="d-flex align-items-center gap-2">
+              <span class="priority-chip priority-high">Priority: 18</span>
+              <div class="report-stats">
+                <span>👍 7</span>
+                <span>💬 5</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <button class="btn-upvote">👍 Upvote</button>
+              <a href="report-details.html" class="btn-view">Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="report-card status-inprogress d-flex flex-column">
+          <div class="report-card-head">
+            <h5>Broken Street Light</h5>
+            <span class="status-badge status-inprogress">In Progress</span>
+          </div>
+          <span class="cat-chip">⚡ Electricity</span>
+          <div class="report-meta">
+            <span>📍 Elm Avenue</span>
+            <span>🕐 3 weeks ago</span>
+          </div>
+          <p class="report-desc">The street light has been off for 3 weeks, making the area unsafe at night for pedestrians.</p>
+          <div class="report-footer">
+            <div class="d-flex align-items-center gap-2">
+              <span class="priority-chip priority-medium">Priority: 9</span>
+              <div class="report-stats">
+                <span>👍 3</span>
+                <span>💬 2</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <button class="btn-upvote">👍 Upvote</button>
+              <a href="report-details.html" class="btn-view">Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="report-card status-pending d-flex flex-column">
+          <div class="report-card-head">
+            <h5>Garbage Overflow Near Market</h5>
+            <span class="status-badge status-pending">Pending</span>
+          </div>
+          <span class="cat-chip">🗑️ Sanitation</span>
+          <div class="report-meta">
+            <span>📍 Market Road</span>
+            <span>🕐 5 days ago</span>
+          </div>
+          <p class="report-desc">Trash bins overflowing for days causing odor and attracting pests in a busy area.</p>
+          <div class="report-footer">
+            <div class="d-flex align-items-center gap-2">
+              <span class="priority-chip priority-high">Priority: 15</span>
+              <div class="report-stats">
+                <span>👍 11</span>
+                <span>💬 6</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <button class="btn-upvote">👍 Upvote</button>
+              <a href="report-details.html" class="btn-view">Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="report-card status-resolved d-flex flex-column">
+          <div class="report-card-head">
+            <h5>Water Pipe Leak on Kasbah St.</h5>
+            <span class="status-badge status-resolved">Resolved</span>
+          </div>
+          <span class="cat-chip">💧 Water</span>
+          <div class="report-meta">
+            <span>📍 Kasbah Street</span>
+            <span>🕐 2 weeks ago</span>
+          </div>
+          <p class="report-desc">Burst pipe flooding the pavement and wasting significant amounts of water daily.</p>
+          <div class="report-footer">
+            <div class="d-flex align-items-center gap-2">
+              <span class="priority-chip priority-low">Priority: 4</span>
+              <div class="report-stats">
+                <span>👍 5</span>
+                <span>💬 3</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <button class="btn-upvote" disabled style="opacity:.5;cursor:default">👍 Upvote</button>
+              <a href="report-details.html" class="btn-view">Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="report-card status-inprogress d-flex flex-column">
+          <div class="report-card-head">
+            <h5>Cracked Pavement on Bab Bhar</h5>
+            <span class="status-badge status-inprogress">In Progress</span>
+          </div>
+          <span class="cat-chip">🛣️ Road</span>
+          <div class="report-meta">
+            <span>📍 Bab Bhar Square</span>
+            <span>🕐 1 week ago</span>
+          </div>
+          <p class="report-desc">Severely cracked pavement causing accidents for cyclists and elderly pedestrians.</p>
+          <div class="report-footer">
+            <div class="d-flex align-items-center gap-2">
+              <span class="priority-chip priority-medium">Priority: 11</span>
+              <div class="report-stats">
+                <span>👍 8</span>
+                <span>💬 5</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <button class="btn-upvote">👍 Upvote</button>
+              <a href="report-details.html" class="btn-view">Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="report-card status-pending d-flex flex-column">
+          <div class="report-card-head">
+            <h5>Illegal Dumping in Open Lot</h5>
+            <span class="status-badge status-pending">Pending</span>
+          </div>
+          <span class="cat-chip">🗑️ Sanitation</span>
+          <div class="report-meta">
+            <span>📍 Menzah 6</span>
+            <span>🕐 3 days ago</span>
+          </div>
+          <p class="report-desc">Illegal dump site growing rapidly in a vacant lot near a residential neighborhood.</p>
+          <div class="report-footer">
+            <div class="d-flex align-items-center gap-2">
+              <span class="priority-chip priority-high">Priority: 13</span>
+              <div class="report-stats">
+                <span>👍 6</span>
+                <span>💬 1</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <button class="btn-upvote">👍 Upvote</button>
+              <a href="report-details.html" class="btn-view">Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-5">
+      <ul class="pagination justify-content-center">
+        <li class="page-item disabled"><a class="page-link">← Prev</a></li>
+        <li class="page-item active"><a class="page-link">1</a></li>
+        <li class="page-item"><a class="page-link">2</a></li>
+        <li class="page-item"><a class="page-link">3</a></li>
+        <li class="page-item"><a class="page-link">Next →</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</section>

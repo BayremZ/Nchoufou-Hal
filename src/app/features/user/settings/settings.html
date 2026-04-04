@@ -1,0 +1,504 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container content">
+    <p class="section-label">My Account</p>
+    <h1>Account Settings</h1>
+    <p>Manage your profile, notifications, and security.</p>
+  </div>
+</section>
+
+<!-- MAIN -->
+<section class="settings-layout">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+
+      <!-- ── SIDEBAR ── -->
+      <div class="col-lg-3">
+        <nav class="settings-nav">
+
+        <!-- Avatar -->
+        <div class="avatar-block">
+          <div class="avatar-ring">
+            <img src="../img/ahmed.jpg" alt="Profile">
+            <div class="avatar-edit-btn" title="Change photo">✏️</div>
+          </div>
+          <div class="avatar-name">Ahmad Ben Ali</div>
+          <div class="avatar-email">ahmad@example.com</div>
+          <div class="avatar-badge">✅ Verified Citizen</div>
+        </div>
+
+          <!-- Nav -->
+          <ul class="settings-nav-list">
+            <li>
+              <a href="#profile" class="active" data-tab="profile">
+                <span class="nav-icon">👤</span> Profile
+              </a>
+            </li>
+            <li>
+              <a href="#security" data-tab="security">
+                <span class="nav-icon">🔒</span> Security
+              </a>
+            </li>
+            <li>
+              <a href="#notifications" data-tab="notifications">
+                <span class="nav-icon">🔔</span> Notifications
+              </a>
+            </li>
+            <li>
+              <a href="#activity" data-tab="activity">
+                <span class="nav-icon">📊</span> Activity
+              </a>
+            </li>
+            <div class="nav-divider"></div>
+            <li class="nav-danger">
+              <a href="#danger" data-tab="danger">
+                <span class="nav-icon">⚠️</span> Danger Zone
+              </a>
+            </li>
+          </ul>
+
+        </nav>
+      </div>
+
+      <!-- ── CONTENT ── -->
+      <div class="col-lg-9">
+
+        <!-- ══ PROFILE TAB ══ -->
+        <div id="tab-profile">
+
+          <div class="settings-section">
+            <div class="section-head">
+              <div>
+                <h5>Personal Information</h5>
+                <p>Update your name, bio, and city.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="firstName">First Name</label>
+                  <input type="text" class="form-control" id="firstName" value="Ahmad">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="lastName">Last Name</label>
+                  <input type="text" class="form-control" id="lastName" value="Ben Ali">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="username">Username</label>
+                  <div class="input-icon-wrap">
+                    <span class="input-icon" style="font-size:.85rem">@</span>
+                    <input type="text" class="form-control" id="username" value="ahmad_benali">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="city">City</label>
+                  <select class="form-select" id="city">
+                    <option selected>Tunis</option>
+                    <option>Sfax</option>
+                    <option>Sousse</option>
+                    <option>Monastir</option>
+                    <option>Bizerte</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="bio">Bio</label>
+                  <textarea class="form-control" id="bio" rows="3"
+                    style="height:auto"
+                    placeholder="A short description about yourself…">Active citizen in Tunis trying to improve the neighbourhood.</textarea>
+                  <p class="form-hint">Max 200 characters. Shown on your public profile.</p>
+                </div>
+              </div>
+              <div class="d-flex gap-2 mt-4">
+                <button class="btn-save" onclick="showToast('Profile updated successfully.')">Save Changes</button>
+                <button class="btn-cancel">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="section-head">
+              <div>
+                <h5>Contact Information</h5>
+                <p>Your email address and phone number.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="email">Email Address</label>
+                  <div class="input-icon-wrap">
+                    <span class="input-icon">✉️</span>
+                    <input type="email" class="form-control" id="email" value="ahmad@example.com">
+                  </div>
+                  <p class="form-hint">A verification email will be sent after changing.</p>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="phone">Phone Number</label>
+                  <div class="input-icon-wrap">
+                    <span class="input-icon">📱</span>
+                    <input type="tel" class="form-control" id="phone" placeholder="+216 XX XXX XXX">
+                  </div>
+                  <p class="form-hint">Optional. Used for urgent report notifications.</p>
+                </div>
+              </div>
+              <div class="d-flex gap-2 mt-4">
+                <button class="btn-save" onclick="showToast('Contact info updated.')">Save Changes</button>
+                <button class="btn-cancel">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ══ SECURITY TAB ══ -->
+        <div id="tab-security" style="display:none">
+
+          <div class="settings-section">
+            <div class="section-head">
+              <div>
+                <h5>Change Password</h5>
+                <p>Use a strong password you don't use elsewhere.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label">Current Password</label>
+                  <div class="input-icon-wrap password-wrap position-relative">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" class="form-control" id="currentPw" placeholder="Enter current password">
+                    <button class="toggle-pw" type="button" onclick="togglePw('currentPw', this)">👁️</button>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">New Password</label>
+                  <div class="input-icon-wrap password-wrap position-relative">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" class="form-control" id="newPw" placeholder="Create new password">
+                    <button class="toggle-pw" type="button" onclick="togglePw('newPw', this)">👁️</button>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Confirm New Password</label>
+                  <div class="input-icon-wrap password-wrap position-relative">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" class="form-control" id="confirmPw" placeholder="Repeat new password">
+                    <button class="toggle-pw" type="button" onclick="togglePw('confirmPw', this)">👁️</button>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex gap-2 mt-4">
+                <button class="btn-save" onclick="showToast('Password updated successfully.')">Update Password</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="section-head">
+              <div>
+                <h5>Two-Factor Authentication</h5>
+                <p>Add an extra layer of security to your account.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">SMS Authentication</div>
+                  <div class="toggle-desc">Receive a code by text when signing in.</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="sms2fa" checked>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Authenticator App</div>
+                  <div class="toggle-desc">Use Google Authenticator or similar apps.</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" id="app2fa">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="section-head">
+              <div>
+                <h5>Active Sessions</h5>
+                <p>Devices currently signed into your account.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <!-- Each session row = *ngFor over sessions[] in Angular -->
+              <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color:#f0ece4!important">
+                <div class="d-flex gap-3 align-items-center">
+                  <span style="font-size:1.6rem">💻</span>
+                  <div>
+                    <div style="font-size:.88rem;font-weight:600">Chrome on Windows</div>
+                    <div style="font-size:.75rem;color:var(--muted)">Tunis · Active now · Current session</div>
+                  </div>
+                </div>
+                <span style="font-size:.72rem;background:#e0f9f7;color:var(--success);padding:.2em .7em;border-radius:3px;font-weight:700">Current</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center py-2">
+                <div class="d-flex gap-3 align-items-center">
+                  <span style="font-size:1.6rem">📱</span>
+                  <div>
+                    <div style="font-size:.88rem;font-weight:600">Safari on iPhone</div>
+                    <div style="font-size:.75rem;color:var(--muted)">Tunis · 2 days ago</div>
+                  </div>
+                </div>
+                <button class="btn-cancel" style="font-size:.78rem;padding:.3rem .8rem" onclick="showToast('Session revoked.')">Revoke</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ══ NOTIFICATIONS TAB ══ -->
+        <div id="tab-notifications" style="display:none">
+
+          <div class="settings-section">
+            <div class="section-head">
+              <div>
+                <h5>Email Notifications</h5>
+                <p>Choose which emails you want to receive.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Report Status Updates</div>
+                  <div class="toggle-desc">When your report status changes (e.g. Pending → In Progress).</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" checked>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Official Responses</div>
+                  <div class="toggle-desc">When a department officer replies to your report.</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" checked>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">New Comments</div>
+                  <div class="toggle-desc">When someone comments on one of your reports.</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox">
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Upvote Milestones</div>
+                  <div class="toggle-desc">When your report reaches 10, 25, or 50 upvotes.</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" checked>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Weekly Digest</div>
+                  <div class="toggle-desc">A weekly summary of activity in your city.</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="section-head">
+              <div>
+                <h5>Push Notifications</h5>
+                <p>In-app and mobile push alerts.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">In-App Notifications</div>
+                  <div class="toggle-desc">Show notification bell alerts inside the platform.</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox" checked>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Mobile Push (SMS)</div>
+                  <div class="toggle-desc">Only for High priority report resolutions.</div>
+                </div>
+                <div class="form-check form-switch mb-0">
+                  <input class="form-check-input" type="checkbox">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn-save" onclick="showToast('Notification preferences saved.')">Save Preferences</button>
+          </div>
+
+        </div>
+
+        <!-- ══ ACTIVITY TAB ══ -->
+        <div id="tab-activity" style="display:none">
+
+          <!-- Stats grid -->
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="num">7</div>
+              <div class="lbl">Reports Submitted</div>
+              <div class="trend" style="color:var(--success)">↑ 2 this month</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">34</div>
+              <div class="lbl">Upvotes Given</div>
+              <div class="trend" style="color:var(--success)">↑ 8 this month</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">5</div>
+              <div class="lbl">Reports Resolved</div>
+              <div class="trend" style="color:var(--muted)">71% resolution rate</div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="section-head">
+              <div>
+                <h5>Recent Activity</h5>
+                <p>Your latest interactions on the platform.</p>
+              </div>
+            </div>
+            <div class="section-body" style="padding-top:1rem">
+
+              <!-- Each activity item = *ngFor over activity[] in Angular -->
+              <div class="d-flex gap-3 align-items-start py-3" style="border-bottom:1px solid #f0ece4">
+                <div style="width:34px;height:34px;background:rgba(46,196,182,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem">✅</div>
+                <div>
+                  <div style="font-size:.88rem;font-weight:600">Your report was resolved</div>
+                  <div style="font-size:.8rem;color:var(--muted)">Water Leak Near Park · 2 days ago</div>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 align-items-start py-3" style="border-bottom:1px solid #f0ece4">
+                <div style="width:34px;height:34px;background:rgba(245,166,35,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem">💬</div>
+                <div>
+                  <div style="font-size:.88rem;font-weight:600">Official response on your report</div>
+                  <div style="font-size:.8rem;color:var(--muted)">Large Pothole Near School · 4 days ago</div>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 align-items-start py-3" style="border-bottom:1px solid #f0ece4">
+                <div style="width:34px;height:34px;background:rgba(67,97,238,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem">📍</div>
+                <div>
+                  <div style="font-size:.88rem;font-weight:600">You submitted a new report</div>
+                  <div style="font-size:.8rem;color:var(--muted)">Illegal Dumping in Open Lot · 1 week ago</div>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 align-items-start py-3">
+                <div style="width:34px;height:34px;background:rgba(230,57,70,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem">👍</div>
+                <div>
+                  <div style="font-size:.88rem;font-weight:600">You upvoted a report</div>
+                  <div style="font-size:.8rem;color:var(--muted)">Broken Street Light · 2 weeks ago</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ══ DANGER ZONE TAB ══ -->
+        <div id="tab-danger" style="display:none">
+
+          <div class="danger-zone">
+            <h5>⚠️ Deactivate Account</h5>
+            <p>Temporarily disable your account. You can reactivate it at any time by logging back in.</p>
+            <button class="btn-danger-outline">Deactivate Account</button>
+          </div>
+
+          <div class="danger-zone">
+            <h5>🗑️ Delete Account</h5>
+            <p>Permanently delete your account and all associated data. This action cannot be undone. Your submitted reports will remain visible but will be anonymized.</p>
+            <button class="btn-danger-outline" onclick="showToast('Please contact support to delete your account.', true)">Delete Account</button>
+          </div>
+
+          <div class="settings-section">
+            <div class="section-head">
+              <div>
+                <h5>Export My Data</h5>
+                <p>Download a copy of all your reports and account data.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <p style="font-size:.85rem;color:#4a5568;margin-bottom:1rem">
+                Your export will include all submitted reports, comments, upvotes, and profile information in JSON format. Processing may take up to 24 hours.
+              </p>
+              <button class="btn-save" onclick="showToast('Export requested. You will receive an email within 24 hours.')">Request Data Export</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast align-items-center text-white border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body fw-500" id="toastMsg" style="font-family:'DM Sans',sans-serif;font-size:.88rem"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ── Tab navigation — swap for Angular router or [routerLink] ──
+  document.querySelectorAll('.settings-nav-list a').forEach(link => {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      const tab = this.dataset.tab;
+
+      // Active link
+      document.querySelectorAll('.settings-nav-list a').forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+
+      // Show/hide panels
+      ['profile','security','notifications','activity','danger'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = (t === tab) ? 'block' : 'none';
+      });
+    });
+  });
+
+  // ── Password toggle ──
+  function togglePw(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    const hidden = inp.type === 'password';
+    inp.type = hidden ? 'text' : 'password';
+    btn.textContent = hidden ? '🙈' : '👁️';
+  }
+
+  // ── Toast helper ──
+  function showToast(msg, isDanger = false) {
+    const toastEl = document.getElementById('liveToast');
+    document.getElementById('toastMsg').textContent = msg;
+    toastEl.style.background = isDanger ? 'var(--danger)' : 'var(--navy)';
+    const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 3000 });
+    toast.show();
+  }
+</script>

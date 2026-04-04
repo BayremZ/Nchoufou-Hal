@@ -1,0 +1,254 @@
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+      <li class="breadcrumb-item"><a href="browse-reports.html">Browse Reports</a></li>
+      <li class="breadcrumb-item active">Large Pothole Near School</li>
+    </ol>
+  </div>
+</div>
+
+<!-- REPORT HEADER -->
+<section class="report-header">
+  <div class="container content">
+
+    <span class="cat-chip">🛣️ Road</span>
+
+    <h1>Large Pothole Near School</h1>
+
+    <div class="meta-row">
+      <span>👤 Reported by <strong style="color:rgba(255,255,255,.8);margin-left:.3rem">Mohamed Ben Aziz</strong></span>
+      <span>📍 Main Street, Block A</span>
+      <span>🕐 18 Feb 2026</span>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <span class="status-badge status-pending">Pending</span>
+      <span class="priority-chip priority-high">Priority: 22</span>
+      <span style="font-size:.85rem;color:rgba(255,255,255,.5)">👍 9 Upvotes</span>
+      <span style="font-size:.85rem;color:rgba(255,255,255,.5)">💬 5 Comments</span>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-upvote-main" id="upvoteBtn">👍 Upvote This Report</button>
+      <button class="btn-share">🔗 Share</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="py-4">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ── LEFT COLUMN ── -->
+      <div class="col-lg-8">
+
+        <!-- Photos -->
+        <div class="section-card">
+          <h5>📷 Photos</h5>
+          <div class="photo-grid">
+            <div class="photo-placeholder main">🖼️</div>
+            <div class="photo-placeholder">📸</div>
+            <div class="photo-placeholder">📸</div>
+            <div class="photo-placeholder">📸</div>
+          </div>
+          <p style="font-size:.78rem;color:var(--muted);margin:0">3 photos attached · Click to enlarge</p>
+        </div>
+
+        <!-- Description -->
+        <div class="section-card">
+          <h5>📋 Description</h5>
+          <p class="desc-text">
+            There is a large pothole near the primary school entrance on Main Street, Block A.
+            It has been growing over the past month and has already caused traffic congestion
+            during school hours. The pothole is approximately 60cm wide and poses a serious
+            safety risk for children crossing the road, cyclists, and vehicles.
+          </p>
+          <p class="desc-text">
+            The issue worsens significantly during rainfall as the pothole fills with water,
+            masking its depth and increasing the chance of vehicle damage or accidents.
+            Immediate repair is strongly recommended before a serious incident occurs.
+          </p>
+
+          <hr style="border-color:#f0ece4;margin:1.2rem 0">
+
+          <table class="detail-table">
+            <tr>
+              <td>Category</td>
+              <td>Road Infrastructure</td>
+            </tr>
+            <tr>
+              <td>Location</td>
+              <td>Main Street, Block A</td>
+            </tr>
+            <tr>
+              <td>Reported on</td>
+              <td>18 February 2026</td>
+            </tr>
+            <tr>
+              <td>Report ID</td>
+              <td style="color:var(--muted);font-family:monospace">#RPT-2026-041</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Comments -->
+        <div class="section-card">
+          <h5>💬 Comments <span style="font-weight:400;color:var(--muted);font-size:.85rem">(5)</span></h5>
+
+          <!-- Comment list — use display:flex + flex-direction:column so pinned comment always renders first -->
+          <!-- In Angular: sort comments with pinned first, or use [class.pinned]="comment.isPinned" -->
+          <div style="display:flex;flex-direction:column">
+
+            <div class="comment official pinned">
+              <div class="pin-indicator">📌 Pinned · Official Response</div>
+              <div class="comment-author">
+                Road Department Officer
+                <span class="official-badge">OFFICIAL</span>
+              </div>
+              <div class="comment-date">20 Feb 2026</div>
+              <p class="comment-text">Thank you for reporting this. Our inspection team will visit the site tomorrow and assess the repair scope.</p>
+            </div>
+
+            <div class="comment">
+              <div class="comment-author">Sara Labyadh</div>
+              <div class="comment-date">19 Feb 2026</div>
+              <p class="comment-text">This pothole damaged my car last week. Please fix it as soon as possible.</p>
+            </div>
+
+            <div class="comment">
+              <div class="comment-author">Omar Salah</div>
+              <div class="comment-date">19 Feb 2026</div>
+              <p class="comment-text">It becomes much worse when it rains — fills with water and you can't see the depth at all.</p>
+            </div>
+
+            <div class="comment">
+              <div class="comment-author">Leyla Bisou</div>
+              <div class="comment-date">21 Feb 2026</div>
+              <p class="comment-text">I walk past here every morning with my kids. This is really dangerous. Hope the team comes soon.</p>
+            </div>
+
+            <div class="comment">
+              <div class="comment-author">Khalil Mourad</div>
+              <div class="comment-date">22 Feb 2026</div>
+              <p class="comment-text">Still not fixed. It rained again last night and now it's even bigger. Please escalate.</p>
+            </div>
+
+          </div>
+
+          <!-- Add comment form -->
+          <div class="comment-form mt-4" style="border-top:1px solid #f0ece4;padding-top:1.2rem">
+            <label style="font-weight:600;font-size:.88rem;margin-bottom:.5rem;display:block">Add a Comment</label>
+            <textarea class="form-control mb-2" rows="3" placeholder="Share your experience or update…"></textarea>
+            <button class="btn-comment">Post Comment</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── RIGHT SIDEBAR ── -->
+      <div class="col-lg-4">
+
+        <!-- Reporter info -->
+        <div class="sidebar-card">
+          <h6>Reporter</h6>
+          <div class="d-flex align-items-center gap-3">
+            <a href="user-reports.html"><img src="../img/user-profile-icon.png"  class="reporter-avatar"></a>
+            <div>
+              <a class="reporter-name" href="user-reports.html">Mohamed Ben Aziz</a>
+              <div class="reporter-meta">Member since Jan 2025 · 4 reports</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Timeline -->
+        <div class="sidebar-card">
+          <h6>Status Timeline</h6>
+          <ul class="timeline">
+            <li>
+              <div class="timeline-dot done"></div>
+              <div class="timeline-label">Submitted</div>
+              <div class="timeline-date">18 Feb 2026</div>
+              <div class="timeline-note">Report created by Mohamed Ben Aziz</div>
+            </li>
+            <li>
+              <div class="timeline-dot active"></div>
+              <div class="timeline-label">Under Review</div>
+              <div class="timeline-date">19 Feb 2026</div>
+              <div class="timeline-note">Assigned to Road Department</div>
+            </li>
+            <li>
+              <div class="timeline-dot"></div>
+              <div class="timeline-label">In Progress</div>
+              <div class="timeline-date">—</div>
+            </li>
+            <li>
+              <div class="timeline-dot"></div>
+              <div class="timeline-label">Resolved</div>
+              <div class="timeline-date">—</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Related Reports -->
+        <div class="sidebar-card">
+          <h6>Related Reports</h6>
+
+          <!-- Each .related-item = one *ngFor item in Angular -->
+          <a href="report-details.html" class="related-item">
+            <span class="r-title">Cracked Sidewalk Near Mall</span>
+            <span class="r-priority priority-medium" style="background:#fff3e0;color:var(--warning)">P:15</span>
+          </a>
+          <a href="report-details.html" class="related-item">
+            <span class="r-title">Traffic Light Not Working</span>
+            <span class="r-priority priority-medium" style="background:#fff3e0;color:var(--warning)">P:11</span>
+          </a>
+          <a href="report-details.html" class="related-item">
+            <span class="r-title">Damaged Road Sign</span>
+            <span class="r-priority priority-low" style="background:#e0f9f7;color:var(--success)">P:7</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MORE REPORTS -->
+<section class="more-reports">
+  <div class="container">
+    <h4>More Active Reports</h4>
+    <div class="row g-3">
+
+      <!-- Each .mini-card = one *ngFor item in Angular -->
+      <div class="col-md-4">
+        <a href="report-details.html" class="mini-card">
+          <h6>Garbage Overflow in Market</h6>
+          <span class="priority-chip priority-high">High Priority</span>
+          <div class="mini-stats">👍 12 · 💬 6 · Sanitation</div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="report-details.html" class="mini-card">
+          <h6>Water Leak Near Park</h6>
+          <span class="priority-chip priority-medium" style="background:rgba(244,162,97,.2);color:var(--warning)">Medium Priority</span>
+          <div class="mini-stats">👍 5 · 💬 2 · Water</div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="report-details.html" class="mini-card">
+          <h6>Street Light Flickering</h6>
+          <span class="priority-chip" style="background:rgba(67,97,238,.2);color:#4361ee">In Progress</span>
+          <div class="mini-stats">👍 3 · 💬 1 · Electricity</div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

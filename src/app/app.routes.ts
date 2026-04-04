@@ -1,10 +1,34 @@
-import { Routes } from '@angular/router';
-import { BrowseReports } from './pages/browse-reports/browse-reports';
-import { ReportDetails } from './pages/report-details/report-details';
-import { Homepage } from './homepage/homepage';
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
+import { HttpClientModule } from '@angular/common/http';
+
+import { MainLayout } from './layouts/main-layout/main-layout';
+
+import { Home } from './features/home/home';
+import { Profile } from './features/user/profile/profile';
+import { Login } from './features/auth/login/login';
+import { Register } from './features/auth/register/register';
+import { Browse } from './features/reports/browse/browse';
+import { ReportDetails } from './features/reports/report-details/report-details';
+import { Submit } from './features/reports/submit/submit';
+import { Settings } from './features/user/settings/settings';
+import { NotFound } from './not-found/not-found';
 
 export const routes: Routes = [
-  { path: '', component: Homepage },
-  { path: 'browse-reports', component: BrowseReports },
-  { path: 'report-details', component: ReportDetails }
+  { path: '', component: Home },
+  { path: 'browse', component: Browse },
+  { path: 'login', component: Login },
+  { path: 'register', component: Register },
+  { path: 'report/:id', component: ReportDetails },
+  { path: 'submit', component: Submit },
+  { path: 'profile', component: Profile },
+  { path: 'settings', component: Settings },
+  { path: '**', component: NotFound }
 ];
+
+@NgModule({
+  imports: [RouterModule, HttpClientModule],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}

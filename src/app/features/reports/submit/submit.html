@@ -1,0 +1,284 @@
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container content">
+    <p class="section-label">Citizen Report</p>
+    <h1>Submit a Report</h1>
+    <p>Describe the issue clearly so the right department can act fast.</p>
+  </div>
+</section>
+
+<!-- MAIN -->
+<section class="submit-layout">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ── LEFT: FORM ── -->
+      <div class="col-lg-8">
+
+        <!-- Issue Details -->
+        <div class="form-card">
+          <h5>📋 Issue Details</h5>
+          <p class="card-desc">Provide a clear title and description of the problem.</p>
+
+          <div class="mb-3">
+            <label class="form-label" for="title">Title <span class="req">*</span></label>
+            <input type="text" class="form-control" id="title" placeholder="e.g. Large pothole near school entrance" maxlength="80">
+            <div class="char-count"><span id="titleCount">0</span>/80</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="desc">Description <span class="req">*</span></label>
+            <textarea class="form-control" id="desc" rows="5"
+              placeholder="Describe the issue in detail — size, impact, how long it has existed, any safety concerns…"
+              maxlength="1000"></textarea>
+            <div class="char-count"><span id="descCount">0</span>/1000</div>
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="form-card">
+          <h5>🏷️ Category <span style="color:var(--danger);font-size:.85rem">*</span></h5>
+          <p class="card-desc">Select the type of issue so it reaches the right department.</p>
+
+          <div class="category-grid">
+            <div>
+              <input type="radio" name="category" id="cat-road" value="road" class="cat-option">
+              <label class="cat-label" for="cat-road">
+                <span class="cat-icon">🛣️</span> Road
+              </label>
+            </div>
+            <div>
+              <input type="radio" name="category" id="cat-elec" value="electricity" class="cat-option">
+              <label class="cat-label" for="cat-elec">
+                <span class="cat-icon">⚡</span> Electricity
+              </label>
+            </div>
+            <div>
+              <input type="radio" name="category" id="cat-water" value="water" class="cat-option">
+              <label class="cat-label" for="cat-water">
+                <span class="cat-icon">💧</span> Water
+              </label>
+            </div>
+            <div>
+              <input type="radio" name="category" id="cat-sanit" value="sanitation" class="cat-option">
+              <label class="cat-label" for="cat-sanit">
+                <span class="cat-icon">🗑️</span> Sanitation
+              </label>
+            </div>
+            <div>
+              <input type="radio" name="category" id="cat-park" value="parks" class="cat-option">
+              <label class="cat-label" for="cat-park">
+                <span class="cat-icon">🌳</span> Parks
+              </label>
+            </div>
+            <div>
+              <input type="radio" name="category" id="cat-other" value="other" class="cat-option">
+              <label class="cat-label" for="cat-other">
+                <span class="cat-icon">📌</span> Other
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Priority -->
+        <div class="form-card">
+          <h5>🚨 Priority Level <span style="color:var(--danger);font-size:.85rem">*</span></h5>
+          <p class="card-desc">How urgent is this issue? This helps us triage faster.</p>
+
+          <div class="priority-grid">
+            <div>
+              <input type="radio" name="priority" id="pri-low" value="low" class="pri-option">
+              <label class="pri-label" for="pri-low">
+                <div class="pri-dot low-dot"></div>
+                Low
+              </label>
+            </div>
+            <div>
+              <input type="radio" name="priority" id="pri-med" value="medium" class="pri-option" checked>
+              <label class="pri-label" for="pri-med">
+                <div class="pri-dot medium-dot"></div>
+                Medium
+              </label>
+            </div>
+            <div>
+              <input type="radio" name="priority" id="pri-high" value="high" class="pri-option">
+              <label class="pri-label" for="pri-high">
+                <div class="pri-dot high-dot"></div>
+                High
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="form-card">
+          <h5>📍 Location <span style="color:var(--danger);font-size:.85rem">*</span></h5>
+          <p class="card-desc">Where exactly is the issue? Be as specific as possible.</p>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label" for="city">City / District <span class="req">*</span></label>
+              <select class="form-select" id="city">
+                <option value="" selected disabled>Select governorate…</option>
+                <option value="ariana">Ariana</option>
+                <option value="beja">Béja</option>
+                <option value="ben-arous">Ben Arous</option>
+                <option value="bizerte">Bizerte</option>
+                <option value="gabes">Gabès</option>
+                <option value="gafsa">Gafsa</option>
+                <option value="jendouba">Jendouba</option>
+                <option value="kairouan">Kairouan</option>
+                <option value="kasserine">Kasserine</option>
+                <option value="kebili">Kébili</option>
+                <option value="kef">Le Kef</option>
+                <option value="mahdia">Mahdia</option>
+                <option value="manouba">Manouba</option>
+                <option value="medenine">Médenine</option>
+                <option value="monastir">Monastir</option>
+                <option value="nabeul">Nabeul</option>
+                <option value="sfax">Sfax</option>
+                <option value="sidi-bouzid">Sidi Bouzid</option>
+                <option value="siliana">Siliana</option>
+                <option value="sousse">Sousse</option>
+                <option value="tataouine">Tataouine</option>
+                <option value="tozeur">Tozeur</option>
+                <option value="tunis">Tunis</option>
+                <option value="zaghouan">Zaghouan</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="district">Neighbourhood</label>
+              <input type="text" class="form-control" id="district" placeholder="e.g. Menzah 6, Bab Bhar…">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="address">Street Address <span class="req">*</span></label>
+            <input type="text" class="form-control" id="address" placeholder="e.g. Main Street, Block A, near the school gate">
+          </div>
+
+          <!-- Map placeholder — swap for Google Maps / Leaflet component in Angular -->
+          <div class="map-placeholder" id="mapPlaceholder">
+            <div class="map-icon">🗺️</div>
+            <span>Click to pin location on map</span>
+            <span style="font-size:.75rem;opacity:.6">Map integration · click to activate</span>
+          </div>
+        </div>
+
+        <!-- Photos -->
+        <div class="form-card">
+          <h5>📷 Photos</h5>
+          <p class="card-desc">Add up to 5 photos. Visual evidence speeds up the process significantly.</p>
+
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="photoInput" accept="image/*" multiple>
+            <div class="upload-icon">📤</div>
+            <p><span>Browse files</span> or drag & drop here</p>
+            <p class="file-types">JPG, PNG, WEBP · Max 5MB per file · Up to 5 photos</p>
+          </div>
+
+          <div class="photo-preview" id="photoPreview">
+            <!-- Thumbnails injected by JS — in Angular use *ngFor over a files[] array -->
+          </div>
+        </div>
+
+        <!-- Action row -->
+        <div class="action-row">
+          <button class="btn-draft" type="button">Save as Draft</button>
+          <button class="btn-submit" type="button" id="submitBtn">Submit Report →</button>
+        </div>
+
+      </div>
+
+      <!-- ── RIGHT: SIDEBAR ── -->
+      <div class="col-lg-4">
+
+        <!-- Form completion progress -->
+        <div class="sidebar-card">
+          <h6>Completion</h6>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Title</span><span id="prog-title">—</span>
+            </div>
+            <div class="progress"><div class="progress-bar bg-success" id="bar-title" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap mt-2">
+            <div class="progress-label">
+              <span>Description</span><span id="prog-desc">—</span>
+            </div>
+            <div class="progress"><div class="progress-bar bg-success" id="bar-desc" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap mt-2">
+            <div class="progress-label">
+              <span>Category</span><span id="prog-cat">—</span>
+            </div>
+            <div class="progress"><div class="progress-bar bg-success" id="bar-cat" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap mt-2">
+            <div class="progress-label">
+              <span>Location</span><span id="prog-loc">—</span>
+            </div>
+            <div class="progress"><div class="progress-bar bg-success" id="bar-loc" style="width:0%"></div></div>
+          </div>
+
+          <div class="mt-3 pt-3" style="border-top:1px solid #f0ece4">
+            <div class="d-flex justify-content-between align-items-center">
+              <span style="font-size:.82rem;font-weight:600;color:var(--navy)">Overall</span>
+              <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--amber)" id="overallPct">0%</span>
+            </div>
+            <div class="progress mt-1" style="height:8px">
+              <div class="progress-bar" style="background:var(--amber);width:0%;border-radius:4px;transition:width .4s" id="bar-overall"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="sidebar-card">
+          <h6>Tips for a Good Report</h6>
+
+          <div class="tip-item">
+            <div class="tip-icon">📝</div>
+            <div>Use a clear, specific title that mentions the issue type and location.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-icon">📸</div>
+            <div>A photo is worth a thousand words — attach one if you can.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-icon">📍</div>
+            <div>The more specific the address, the faster the response team locates it.</div>
+          </div>
+          <div class="tip-item">
+            <div class="tip-icon">🚨</div>
+            <div>Only mark as High priority if the issue poses an immediate safety risk.</div>
+          </div>
+        </div>
+
+        <!-- What happens next -->
+        <div class="sidebar-card">
+          <h6>What Happens Next</h6>
+          <div style="font-size:.83rem;color:#4a5568;line-height:1.6">
+            <p style="margin-bottom:.65rem">① Your report is reviewed within <strong>24 hours</strong>.</p>
+            <p style="margin-bottom:.65rem">② It gets assigned to the relevant department.</p>
+            <p style="margin-bottom:.65rem">③ Citizens can upvote to increase priority.</p>
+            <p style="margin:0">④ You'll receive a notification when the status changes.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <h4>Report Submitted!</h4>
+    <p>Your report has been received and will be reviewed within 24 hours.</p>
+    <div class="success-id">#RPT-2026-042</div>
+    <a href="report-details.html" class="btn-view-report">View Your Report</a>
+    <button class="btn-another" id="anotherBtn">Submit Another Report</button>
+  </div>
+</div>

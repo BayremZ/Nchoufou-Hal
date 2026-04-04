@@ -1,0 +1,71 @@
+.navbar {
+  background: var(--navy) !important;
+  border-bottom: 2px solid var(--amber);
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--amber) !important;
+  letter-spacing: -0.5px;
+}
+
+.navbar-brand span {
+  color: #fff;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--amber) !important;
+}
+
+.btn-new-report {
+  background: var(--amber);
+  color: var(--navy) !important;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.88rem;
+}
+
+.btn-register {
+  background: var(--amber);
+  color: var(--navy) !important;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 0.4rem 1.2rem;
+  border: none;
+  transition: background 0.2s;
+}
+
+.btn-register:hover {
+  background: var(--amber-lt);
+}
+
+.user-profile-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.user-profile-link:hover {
+  color: var(--amber) !important;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--amber);
+}
+
+.user-name {
+  font-weight: 600;
+}
