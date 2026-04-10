@@ -1,17 +1,48 @@
 <nav class="navbar navbar-expand-lg">
   <div class="container">
-    <a class="navbar-brand" routerLink="">Nchoufou<span> Hal</span></a>
+    <a class="navbar-brand" routerLink="/">Nchoufou<span> Hal</span></a>
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-        <li class="nav-item"><a href="http://localhost:4200/" routerLink="/" class="nav-link active" ariaCurrentWhenActive="page">Home</a></li>
-        <li class="nav-item"><a href="http://localhost:4200/browse" routerLink="/browse" class="nav-link">Browse Reports</a></li>
-        <li class="nav-item"><a href="http://localhost:4200/login" routerLink="/login" class="nav-link">Login</a></li>
-        <li class="nav-item ms-lg-2">
-          <a href="http://localhost:4200/register" routerLink="/Register" class="btn-register nav-link">Register</a>
+
+        <li class="nav-item">
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Home</a>
         </li>
+        <li class="nav-item">
+          <a routerLink="/browse" routerLinkActive="active" class="nav-link">Browse Reports</a>
+        </li>
+
+        <!-- Logged OUT -->
+        <ng-container *ngIf="!loggedIn">
+          <li class="nav-item">
+            <a routerLink="/login" routerLinkActive="active" class="nav-link">Login</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a routerLink="/register" routerLinkActive="active" class="btn-register nav-link">Register</a>
+          </li>
+        </ng-container>
+
+        <!-- Logged IN -->
+        <ng-container *ngIf="loggedIn">
+          <li class="nav-item">
+            <a routerLink="/profile" routerLinkActive="active" class="nav-link d-flex align-items-center gap-2">
+              <img *ngIf="currentUser?.avatar_url"
+                   class="user-avatar"
+                   [src]="currentUser!.avatar_url"
+                   [alt]="currentUser!.first_name">
+              <span *ngIf="!currentUser?.avatar_url" class="user-avatar user-avatar-initials">
+                {{ currentUser?.first_name?.charAt(0) }}{{ currentUser?.last_name?.charAt(0) }}
+              </span>
+              <span class="user-name">{{ currentUser?.first_name }} {{ currentUser?.last_name }}</span>
+            </a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn-register nav-link" style="cursor:pointer" (click)="logout()">Sign Out</a>
+          </li>
+        </ng-container>
+
       </ul>
     </div>
   </div>

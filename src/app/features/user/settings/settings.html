@@ -19,11 +19,14 @@
         <!-- Avatar -->
         <div class="avatar-block">
           <div class="avatar-ring">
-            <img src="../img/ahmed.jpg" alt="Profile">
+            <img *ngIf="currentUser?.avatar_url"
+              class="user-avatar"
+              [src]="currentUser!.avatar_url"
+              [alt]="currentUser!.first_name">
             <div class="avatar-edit-btn" title="Change photo">✏️</div>
           </div>
-          <div class="avatar-name">Ahmad Ben Ali</div>
-          <div class="avatar-email">ahmad@example.com</div>
+          <div class="avatar-name">{{ currentUser?.first_name }} {{ currentUser?.last_name }}</div>
+          <div class="avatar-email">{{ currentUser?.email }}</div>
           <div class="avatar-badge">✅ Verified Citizen</div>
         </div>
 
@@ -77,17 +80,17 @@
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="form-label" for="firstName">First Name</label>
-                  <input type="text" class="form-control" id="firstName" value="Ahmad">
+                  <input type="text" class="form-control" id="firstName" value="{{ currentUser?.first_name }}">
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="lastName">Last Name</label>
-                  <input type="text" class="form-control" id="lastName" value="Ben Ali">
+                  <input type="text" class="form-control" id="lastName" value="{{ currentUser?.last_name }}">
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="username">Username</label>
                   <div class="input-icon-wrap">
                     <span class="input-icon" style="font-size:.85rem">@</span>
-                    <input type="text" class="form-control" id="username" value="ahmad_benali">
+                    <input type="text" class="form-control" id="username" value="{{ currentUser?.username }}">
                   </div>
                 </div>
                 <div class="col-md-6">
@@ -128,7 +131,7 @@
                   <label class="form-label" for="email">Email Address</label>
                   <div class="input-icon-wrap">
                     <span class="input-icon">✉️</span>
-                    <input type="email" class="form-control" id="email" value="ahmad@example.com">
+                    <input type="email" class="form-control" id="email" value="{{ currentUser?.email }}">
                   </div>
                   <p class="form-hint">A verification email will be sent after changing.</p>
                 </div>

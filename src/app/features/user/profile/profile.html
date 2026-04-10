@@ -4,10 +4,13 @@
     <p class="section-label">My Account</p>
     <h1>My Reports</h1>
     <div class="user-inline">
-      <img class="user-avatar" src="../img/ahmed.jpg" alt="Profile">
+      <img *ngIf="currentUser?.avatar_url"
+        class="user-avatar"
+        [src]="currentUser!.avatar_url"
+        [alt]="currentUser!.first_name">
       <div>
-        <div class="user-name">Ahmad Ben Ali&ThickSpace;<a class="settings-link" href="account-settings.html">⚙️</a></div>
-        <div class="user-meta">Member since Jan 2025 · Tunis</div>
+        <div class="user-name">{{ currentUser?.first_name }} {{ currentUser?.last_name }}&ThickSpace;<a class="settings-link" routerLink="/settings">⚙️</a></div>
+        <div class="user-meta">Member since {{ currentUser?.created_at | date:'dd MMMM yyyy'}} · {{ currentUser?.city }}</div>
       </div>
     </div>
   </div>

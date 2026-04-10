@@ -8,7 +8,6 @@
           <p class="eyebrow">Welcome back</p>
           <h2>Your city needs<br>your <em>voice.</em></h2>
           <p>Sign in to track your reports, upvote issues, and stay updated as your city improves — one fix at a time.</p>
-
           <div class="stat-pills">
             <div class="stat-pill">✅ <strong>97</strong> issues resolved</div>
             <div class="stat-pill">👍 <strong>340+</strong> upvotes cast</div>
@@ -23,12 +22,20 @@
           <p class="card-eyebrow">Citizen Portal</p>
           <h3>Sign in</h3>
 
+          <!-- Error banner -->
+          <div *ngIf="errorMessage" class="alert alert-danger py-2 mt-3">{{ errorMessage }}</div>
+
           <!-- Email -->
           <div class="mb-3">
             <label class="form-label" for="email">Email address</label>
             <div class="input-icon-wrap">
               <span class="input-icon">✉️</span>
-              <input type="email" class="form-control" id="email" placeholder="you@example.com">
+              <input type="email"
+                     class="form-control"
+                     id="email"
+                     placeholder="you@example.com"
+                     [(ngModel)]="email"
+                     name="email">
             </div>
           </div>
 
@@ -37,21 +44,39 @@
             <label class="form-label" for="password">Password</label>
             <div class="input-icon-wrap password-wrap position-relative">
               <span class="input-icon">🔒</span>
-              <input type="password" class="form-control" id="password" placeholder="Enter your password">
-              <button class="toggle-pw" type="button" id="togglePw" title="Show/hide password">👁️</button>
+              <input [type]="showPassword ? 'text' : 'password'"
+                     class="form-control"
+                     id="password"
+                     placeholder="Enter your password"
+                     [(ngModel)]="password"
+                     name="password">
+              <button class="toggle-pw" type="button" (click)="showPassword = !showPassword">
+                {{ showPassword ? '🙈' : '👁️' }}
+              </button>
             </div>
           </div>
 
           <!-- Remember + forgot -->
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div class="form-check">
-              <input class="form-check-input" type="checkbox" id="remember">
+              <input class="form-check-input"
+                     type="checkbox"
+                     id="remember"
+                     [(ngModel)]="rememberMe"
+                     name="remember">
               <label class="form-check-label" for="remember">Remember me</label>
             </div>
             <a href="#" class="forgot-link">Forgot password?</a>
           </div>
 
-          <button class="btn-login" type="button">Sign In</button>
+          <!-- Submit -->
+          <button class="btn-login"
+                  type="button"
+                  [disabled]="isLoading"
+                  (click)="onSubmit()">
+            <span *ngIf="isLoading">Signing in…</span>
+            <span *ngIf="!isLoading">Sign In</span>
+          </button>
 
           <div class="divider">or continue with</div>
 
@@ -66,7 +91,7 @@
           </button>
 
           <p class="register-link">
-            Don't have an account? <a href="register.html">Create one →</a>
+            Don't have an account? <a routerLink="/register">Create one →</a>
           </p>
         </div>
       </div>

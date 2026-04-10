@@ -8,35 +8,22 @@
           <p class="eyebrow">Join the community</p>
           <h2>Make your<br>city <em>better.</em></h2>
           <p>Create a free account and start reporting civic issues in your neighborhood. Your voice shapes real change.</p>
-
           <ul class="perk-list">
             <li>
               <div class="perk-icon">📍</div>
-              <div>
-                <strong>Submit Reports</strong>
-                Report potholes, broken lights, water leaks and more with location and photos.
-              </div>
+              <div><strong>Submit Reports</strong> Report potholes, broken lights, water leaks and more with location and photos.</div>
             </li>
             <li>
               <div class="perk-icon">🔔</div>
-              <div>
-                <strong>Get Notified</strong>
-                Receive real-time updates when your report status changes or gets a response.
-              </div>
+              <div><strong>Get Notified</strong> Receive real-time updates when your report status changes or gets a response.</div>
             </li>
             <li>
               <div class="perk-icon">👍</div>
-              <div>
-                <strong>Upvote Issues</strong>
-                Support other citizens' reports to push the most urgent problems to the top.
-              </div>
+              <div><strong>Upvote Issues</strong> Support other citizens' reports to push the most urgent problems to the top.</div>
             </li>
             <li>
               <div class="perk-icon">📊</div>
-              <div>
-                <strong>Track Progress</strong>
-                Follow your submitted reports from pending all the way to resolved.
-              </div>
+              <div><strong>Track Progress</strong> Follow your submitted reports from pending all the way to resolved.</div>
             </li>
           </ul>
         </div>
@@ -55,19 +42,23 @@
               <div class="step-dot">1</div>
               <div class="step-label">Info</div>
             </div>
-            <div class="step-line" id="line1"></div>
+            <div class="step-line"></div>
             <div class="step active">
               <div class="step-dot">2</div>
               <div class="step-label">Security</div>
             </div>
-            <div class="step-line" id="line2"></div>
-            <div class="step" id="step3">
+            <div class="step-line"></div>
+            <div class="step" [class.active]="successMessage">
               <div class="step-dot">3</div>
               <div class="step-label">Done</div>
             </div>
           </div>
 
-          <!-- Personal info section -->
+          <!-- Error / Success banners -->
+          <div *ngIf="errorMessage" class="alert alert-danger py-2 mt-3">{{ errorMessage }}</div>
+          <div *ngIf="successMessage" class="alert alert-success py-2 mt-3">{{ successMessage }}</div>
+
+          <!-- Personal Info -->
           <div class="form-section-label">Personal Info</div>
 
           <div class="row g-3 mb-3">
@@ -75,12 +66,22 @@
               <label class="form-label" for="firstName">First Name</label>
               <div class="input-icon-wrap">
                 <span class="input-icon">👤</span>
-                <input type="text" class="form-control" id="firstName" placeholder="Ahmad">
+                <input type="text"
+                       class="form-control"
+                       id="firstName"
+                       placeholder="Ahmad"
+                       [(ngModel)]="firstName"
+                       name="firstName">
               </div>
             </div>
             <div class="col-6">
               <label class="form-label" for="lastName">Last Name</label>
-              <input type="text" class="form-control" id="lastName" placeholder="Ben Ali">
+              <input type="text"
+                     class="form-control"
+                     id="lastName"
+                     placeholder="Ben Ali"
+                     [(ngModel)]="lastName"
+                     name="lastName">
             </div>
           </div>
 
@@ -88,7 +89,12 @@
             <label class="form-label" for="email">Email address</label>
             <div class="input-icon-wrap">
               <span class="input-icon">✉️</span>
-              <input type="email" class="form-control" id="email" placeholder="you@example.com">
+              <input type="email"
+                     class="form-control"
+                     id="email"
+                     placeholder="you@example.com"
+                     [(ngModel)]="email"
+                     name="email">
             </div>
           </div>
 
@@ -96,8 +102,12 @@
             <label class="form-label" for="city">City / District</label>
             <div class="input-icon-wrap">
               <span class="input-icon">🏙️</span>
-              <select class="form-select" id="city" style="padding-left:2.6rem">
-                <option value="" selected disabled>Select your city…</option>
+              <select class="form-select"
+                      id="city"
+                      style="padding-left:2.6rem"
+                      [(ngModel)]="city"
+                      name="city">
+                <option value="" disabled>Select your city…</option>
                 <option>Tunis</option>
                 <option>Sfax</option>
                 <option>Sousse</option>
@@ -108,21 +118,32 @@
             </div>
           </div>
 
-          <!-- Security section -->
+          <!-- Security -->
           <div class="form-section-label">Security</div>
 
           <div class="mb-3">
             <label class="form-label" for="password">Password</label>
             <div class="input-icon-wrap password-wrap position-relative">
               <span class="input-icon">🔒</span>
-              <input type="password" class="form-control" id="password" placeholder="Create a strong password" oninput="checkStrength(this.value)">
-              <button class="toggle-pw" type="button" id="togglePw">👁️</button>
+              <input [type]="showPassword ? 'text' : 'password'"
+                     class="form-control"
+                     id="password"
+                     placeholder="Create a strong password"
+                     [(ngModel)]="password"
+                     name="password"
+                     (input)="checkStrength(password)">
+              <button class="toggle-pw" type="button" (click)="showPassword = !showPassword">
+                {{ showPassword ? '🙈' : '👁️' }}
+              </button>
             </div>
+            <!-- Password strength bar -->
             <div class="pw-strength">
               <div class="pw-strength-bar">
-                <div class="pw-strength-fill" id="strengthFill"></div>
+                <div class="pw-strength-fill {{ strengthClass }}"
+                     [style.width.%]="strengthPercent">
+                </div>
               </div>
-              <span class="pw-strength-label" id="strengthLabel">Enter a password</span>
+              <span class="pw-strength-label">{{ strengthLabel }}</span>
             </div>
           </div>
 
@@ -130,19 +151,38 @@
             <label class="form-label" for="confirmPassword">Confirm Password</label>
             <div class="input-icon-wrap position-relative">
               <span class="input-icon">🔒</span>
-              <input type="password" class="form-control" id="confirmPassword" placeholder="Repeat your password">
+              <input [type]="showConfirmPassword ? 'text' : 'password'"
+                     class="form-control"
+                     id="confirmPassword"
+                     placeholder="Repeat your password"
+                     [(ngModel)]="confirmPassword"
+                     name="confirmPassword">
+              <button class="toggle-pw" type="button" (click)="showConfirmPassword = !showConfirmPassword">
+                {{ showConfirmPassword ? '🙈' : '👁️' }}
+              </button>
             </div>
           </div>
 
           <!-- Terms -->
           <div class="form-check mb-3 mt-1">
-            <input class="form-check-input" type="checkbox" id="terms">
+            <input class="form-check-input"
+                   type="checkbox"
+                   id="terms"
+                   [(ngModel)]="termsAccepted"
+                   name="terms">
             <label class="form-check-label" for="terms">
-              I agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>
+              I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
             </label>
           </div>
 
-          <button class="btn-register-main" type="button">Create Account</button>
+          <!-- Submit button -->
+          <button class="btn-register-main"
+                  type="button"
+                  [disabled]="isLoading"
+                  (click)="onSubmit()">
+            <span *ngIf="isLoading">Creating account…</span>
+            <span *ngIf="!isLoading">Create Account</span>
+          </button>
 
           <div class="divider">or sign up with</div>
 
@@ -157,7 +197,7 @@
           </button>
 
           <p class="login-link">
-            Already have an account? <a href="login.html">Sign in →</a>
+            Already have an account? <a routerLink="/login">Sign in →</a>
           </p>
         </div>
       </div>
